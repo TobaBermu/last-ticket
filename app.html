@@ -189,6 +189,13 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .notif .nh{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .notif .nt{font-weight:700;font-size:14px;margin-top:2px}
 .notif .nm{font-size:14px;line-height:1.35}
+.notif{padding-right:40px}
+.notif .nact{display:flex;gap:8px;margin-top:10px}
+.notif .nact button{flex:1;padding:9px 10px;border-radius:12px;font-weight:700;font-size:13.5px}
+.notif .nclose{background:rgba(255,255,255,.12);color:#fff}
+.notif .ngo{background:var(--grad);color:#fff}
+.notif .nx{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;display:grid;place-items:center}
+.notif button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (max-width:520px){.notif{top:calc(10px + env(safe-area-inset-top,0px))}}
 
 .sheet{position:absolute;inset:0;z-index:45;background:rgba(5,4,31,.6);display:flex;align-items:flex-end}
@@ -415,10 +422,13 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
 <rect x="52" y="140" width="96" height="34" rx="14" fill="url(#bsah)"/>
 <path d="M66 68 q34 -10 68 0" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
 <path d="M74 106 q8 -10 16 0" stroke="#0B0A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M110 106 q8 -10 16 0" stroke="#0B0A3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 120 q16 18 32 0 z" fill="#0B0A3A"/><path d="M92 126 q8 6 16 0" fill="#FF6B9A"/><circle cx="70" cy="120" r="7" fill="#FF6B9A" opacity=".7"/><circle cx="130" cy="120" r="7" fill="#FF6B9A" opacity=".7"/><g fill="#FFC46B"><path d="M30 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M168 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g></symbol></svg>
-      <button class="notif" id="notif" type="button" aria-live="polite">
+      <div class="notif" id="notif" role="status" aria-live="polite">
         <svg class="ni" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg>
-        <div class="nb"><div class="nh"><span>LAST TICKET</span><span>ahora</span></div><div class="nt" id="nT"></div><div class="nm" id="nM"></div></div>
-      </button>
+        <div class="nb"><div class="nh"><span>LAST TICKET</span><span>ahora</span></div><div class="nt" id="nT"></div><div class="nm" id="nM"></div>
+          <div class="nact"><button type="button" class="nclose" id="nClose">Cerrar</button><button type="button" class="ngo" id="nGo">Ver obra</button></div>
+        </div>
+        <button type="button" class="nx" id="nX" aria-label="Cerrar aviso">×</button>
+      </div>
 
       <main class="app" id="app">
         <!-- 1 splash -->
@@ -900,7 +910,7 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
     $("#t-to").textContent=buyer?"A nombre de "+buyer.nom+" "+buyer.ape+" · también en "+buyer.mail:"Mostralo en la puerta · también está en tu mail";
     drawQR(cur.id+Date.now());show("v-tix");
     if(window.ltAddRecent)window.ltAddRecent({t:cur.t,venue:cur.venue.split(" · ")[0],kind:cur.kind,disc:cur.disc,list:cur.list,n:picked.length,c:cur.c,g:cur.g,today:true});
-    timers.push(setTimeout(function(){notify("Tu entrada está lista","Mostrá el QR en la puerta de "+cur.venue.split(" · ")[0]+". Te recordamos 1 h antes.")},1500));
+    timers.push(setTimeout(function(){notify("Tu entrada está lista","Mostrá el QR en la puerta de "+cur.venue.split(" · ")[0]+". Te recordamos 1 h antes.","tix")},1500));
   }
 
   // ---------- LOTTERY ----------
@@ -943,7 +953,7 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
       for(var c=3;c<3+lotQty;c++)seats.push(ROWS[row]+(c+1));
       winner={s:s,seats:seats,done:false};lotDeadline=Date.now()+15*60000;
       renderWait();
-      notify("¡Saliste sorteada!",s.t+" hoy "+hhmm(s.start)+" h. Tenés 15 min para confirmar.");
+      notify("¡Saliste sorteada!",s.t+" hoy "+hhmm(s.start)+" h. Tenés 15 min para confirmar.","win");
       timers.push(setTimeout(openWin,900));
     },4200));
   }
@@ -1013,11 +1023,20 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
   var nTimer=null,nTarget=null,timers=[];
   function notify(title,msg,target){
     $("#nT").textContent=title;$("#nM").textContent=msg;nTarget=target||null;
+    var go=$("#nGo");
+    if(nTarget==="win")go.textContent="Ver mi butaca";
+    else if(nTarget==="tix")go.textContent="Ver mi entrada";
+    else if(nTarget)go.textContent="Ver obra";
+    else go.textContent="Ver obras";
     var n=$("#notif");n.classList.remove("show");void n.offsetWidth;n.classList.add("show");
     if(navigator.vibrate){try{navigator.vibrate(40)}catch(e){}}
-    clearTimeout(nTimer);nTimer=setTimeout(function(){n.classList.remove("show")},5200);
+    clearTimeout(nTimer);nTimer=setTimeout(function(){n.classList.remove("show")},9000);
   }
-  $("#notif").addEventListener("click",function(){this.classList.remove("show");if(nTarget==="win"){openWin();return}if(nTarget)openAny(nTarget)});
+  function closeNotif(){clearTimeout(nTimer);$("#notif").classList.remove("show")}
+  $("#nClose").addEventListener("click",closeNotif);
+  $("#nX").addEventListener("click",closeNotif);
+  $("#nGo").addEventListener("click",function(){closeNotif();if(nTarget==="win"){openWin();return}if(nTarget==="tix"){show("v-tix");return}if(nTarget){openAny(nTarget);return}show("v-home")});
+  $("#notif").addEventListener("mouseenter",function(){clearTimeout(nTimer)});
   var script=[
     [3500,"Se abrió el cupo Rush de tus salas","Hoy hay teatro: 4 obras con hasta 50% off. Elegí tu butaca.",null],
     [14000,"Buti te guardó un lugar","Hoy "+hhmm(shows[0].start)+" h, comedia en Corrientes. Platea desde "+fmt(priceOf(shows[0]))+". Elegí tu butaca antes de que se agoten.","a"],
