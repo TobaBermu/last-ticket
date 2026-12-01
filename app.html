@@ -456,14 +456,14 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
             <p class="sub">Los cupos se liberan entre 8 y 2 horas antes de la función.</p>
             <div class="toggle"><div><b>Notificaciones de ofertas</b><small>Cupos Rush, sorteos y últimos lugares</small></div><button class="sw" id="sw" role="switch" aria-checked="true" aria-label="Notificaciones de ofertas" type="button"></button></div>
           </div>
-          <div class="foot"><button class="btn" id="go-home" type="button">Ver qué hay hoy</button><button class="salalink" id="go-sala" type="button">¿Sos una sala? <b>Ingresá al panel</b></button></div>
+          <div class="foot"><button class="btn" id="go-home" type="button">Ver qué hay hoy</button></div>
         </section>
 
         <!-- 3 home -->
         <section class="view" id="v-home">
           <div class="top"><div class="brand"><svg class="logo" width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg><span style="font-size:17px">Last Ticket</span></div><button class="avatar" id="avatar" type="button" aria-label="Tu cuenta: Camila Fernández">CF</button></div>
           <div class="scroll">
-            <div class="hero"><div class="eyebrow">Hola, Camila</div><h2 class="h">Hoy hay <em>teatro</em>.</h2></div>
+            <div class="hero"><div class="eyebrow" id="hello">Hola, Camila</div><h2 class="h">Hoy hay <em>teatro</em>.</h2></div>
             <div class="seg kind" role="group" aria-label="Modalidad"><button type="button" id="k-rush" aria-pressed="true">Rush<small>Elegís butaca y comprás ya</small></button><button type="button" id="k-lot" aria-pressed="false">Lottery<small>Te anotás al sorteo</small></button></div>
             <div class="loc"><button class="locbtn" id="locbtn" type="button" aria-label="Cambiar ubicación"><span id="locname">Abasto</span><small>· CABA ▾</small></button></div>
             <label class="search"><input id="q" type="search" placeholder="Buscá obras, salas o barrios" aria-label="Buscar obras"></label>
@@ -608,7 +608,7 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
       
         <!-- panel de salas: login -->
         <section class="view" id="v-slogin">
-          <div class="top"><button class="back" data-back="v-onb" type="button" aria-label="Volver">←</button><b>Panel para salas</b><span style="width:38px"></span></div>
+          <div class="top"><button class="back" data-back="v-login" type="button" aria-label="Volver">←</button><b>Panel para salas</b><span style="width:38px"></span></div>
           <div class="scroll">
             <span class="sbadge">Acceso salas</span>
             <h2 class="h" style="margin-top:12px">Ingresá a tu panel</h2>
@@ -669,25 +669,45 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
 
         <!-- cuenta: login -->
         <section class="view" id="v-login">
-          <div class="top"><button class="back" data-back="v-home" type="button" aria-label="Volver">←</button><b>Tu cuenta</b><span style="width:38px"></span></div>
-          <div class="scroll">
-            <h2 class="h">Ingresá a Last Ticket</h2>
-            <p class="sub">Tus entradas, tus sorteos y tus obras recientes, en cualquier celular.</p>
-            <button class="acct" id="acct-camila" type="button"><span class="av">CF</span><span><b>Continuar como Camila</b><small>camila.fernandez@mail.com</small></span></button>
-            <div class="or">o con tu mail</div>
-            <div class="formerr" id="u-err" hidden></div>
-            <div class="fld"><label for="u-mail">Mail</label><input id="u-mail" type="email" inputmode="email" autocomplete="username" value="camila.fernandez@mail.com"><span class="err"></span></div>
-            <div class="fld"><label for="u-pass">Contraseña</label><div class="pw"><input id="u-pass" type="password" autocomplete="current-password" value="camila2026"><button type="button" id="u-eye" aria-label="Mostrar contraseña">Mostrar</button></div><span class="err"></span></div>
+          <div class="scroll" style="padding-top:18px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#lt-icon"/></svg><b style="font-family:var(--display);font-size:20px">Last Ticket</b></div>
+            <h2 class="h">Ingresá para ver qué hay hoy</h2>
+            <p class="sub">Con tu cuenta guardamos tus gustos, tus entradas y tus obras recientes.</p>
             <button class="gbtn" id="u-google" type="button"><b style="color:#4285F4">G</b> Continuar con Google</button>
+            <div class="or" style="margin-top:14px">o con tu mail</div>
+            <div class="formerr" id="u-err" hidden></div>
+            <div class="fld"><label for="u-mail">Mail</label><input id="u-mail" type="email" inputmode="email" autocomplete="username" placeholder="tu@mail.com"><span class="err"></span></div>
+            <div class="fld"><label for="u-pass">Contraseña</label><div class="pw"><input id="u-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button type="button" id="u-eye" aria-label="Mostrar contraseña">Mostrar</button></div><span class="err"></span></div>
+            <button class="chip" id="u-forgot" type="button">¿Olvidaste tu contraseña?</button>
+            <div class="hint" style="margin-top:14px">Cuenta de prueba: <b>camila.fernandez@mail.com</b> · <b>camila2026</b><br><button class="chip" id="u-fill" type="button" style="margin-top:8px">Completar datos de prueba</button></div>
           </div>
-          <div class="foot"><button class="btn" id="u-login" type="button">Ingresar</button></div>
+          <div class="foot"><button class="btn" id="u-login" type="button">Ingresar</button><button class="btn ghost" id="u-new" type="button">Crear una cuenta</button><button class="salalink" id="go-sala" type="button">¿Sos una sala? <b>Ingresá al panel</b></button></div>
+        </section>
+
+        <!-- cuenta: crear cuenta -->
+        <section class="view" id="v-signup">
+          <div class="top"><button class="back" data-back="v-login" type="button" aria-label="Volver">←</button><b>Crear cuenta</b><span style="width:38px"></span></div>
+          <div class="scroll">
+            <h2 class="h">Creá tu cuenta</h2>
+            <p class="sub">Tarda un minuto. Tus entradas salen a este nombre.</p>
+            <div class="formerr" id="r-err" hidden></div>
+            <div class="two">
+              <div class="fld"><label for="r-nom">Nombre</label><input id="r-nom" autocomplete="given-name" placeholder="Camila"><span class="err"></span></div>
+              <div class="fld"><label for="r-ape">Apellido</label><input id="r-ape" autocomplete="family-name" placeholder="Fernández"><span class="err"></span></div>
+            </div>
+            <div class="fld"><label for="r-mail">Mail</label><input id="r-mail" type="email" inputmode="email" autocomplete="email" placeholder="tu@mail.com"><span class="err"></span></div>
+            <div class="fld"><label for="r-cel">Celular</label><input id="r-cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 5555 0123"><span class="err"></span></div>
+            <div class="fld"><label for="r-pass">Contraseña</label><div class="pw"><input id="r-pass" type="password" autocomplete="new-password" placeholder="Al menos 6 caracteres"><button type="button" id="r-eye" aria-label="Mostrar contraseña">Mostrar</button></div><span class="err"></span></div>
+            <button class="consent" id="r-terms" role="checkbox" aria-checked="false" type="button"><span class="ck">✓</span><span>Acepto los términos y la política de privacidad (Ley 25.326).</span></button>
+          </div>
+          <div class="foot"><button class="btn" id="r-go" type="button">Crear cuenta</button></div>
         </section>
 
         <!-- cuenta: perfil y obras recientes -->
         <section class="view" id="v-prof">
           <div class="top"><button class="back" data-back="v-home" type="button" aria-label="Volver">←</button><b>Mi cuenta</b><span style="width:38px"></span></div>
           <div class="scroll">
-            <div class="prof"><div class="av">CF</div><div><h2>Camila Fernández</h2><small>camila.fernandez@mail.com</small><br><span class="okpill">Sesión iniciada</span></div></div>
+            <div class="prof"><div class="av" id="pf-av">CF</div><div><h2 id="pf-name">Camila Fernández</h2><small id="pf-mail">camila.fernandez@mail.com</small><br><span class="okpill">Sesión iniciada</span></div></div>
             <div class="pstats"><div><b id="ps-n">0</b><small>obras vistas</small></div><div class="g"><b id="ps-save">$0</b><small>ahorrado</small></div><div><b>Comedia</b><small>favorito</small></div></div>
             <div class="section-t"><b>Obras recientes</b><small id="ps-count"></small></div>
             <div id="hist"></div>
@@ -878,7 +898,7 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
     return ok?v:null;
   }
   Object.keys(F).forEach(function(k){F[k].addEventListener("input",function(){if(F[k].getAttribute("aria-invalid")==="true")setErr(F[k],"")})});
-  function autofill(){F.nom.value="Camila";F.ape.value="Fernández";F.mail.value="camila.fernandez@mail.com";F.cel.value="11 5555 0123";clearErrs()}
+  function autofill(){var u=window.LT_user||{nom:"Camila",ape:"Fernández",mail:"camila.fernandez@mail.com",cel:"11 5555 0123"};F.nom.value=u.nom;F.ape.value=u.ape;F.mail.value=u.mail;F.cel.value=u.cel||"";clearErrs()}
   $("#autofill").addEventListener("click",autofill);
   $("#form").addEventListener("submit",function(e){e.preventDefault();$("#data-cta").click()});
   $("#data-cta").addEventListener("click",function(){
@@ -1070,7 +1090,7 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
   function start(){
     timers.forEach(clearTimeout);$("#sheet").hidden=true;resetLottery();lockEnd=0;picked=[];flow="rush";
     $$("#form input").forEach(function(i){i.value=""});clearErrs();setKind("rush");setView("map");show("v-splash");
-    setTimeout(function(){show("v-onb")},1900);
+    setTimeout(function(){if(window.ltLogout)window.ltLogout(true);show("v-login")},1900);
   }
 
   // control externo (web de presentación): window.postMessage({lt:"go",step:"det"})
@@ -1203,7 +1223,10 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
   function show(id){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===id)});var sc=document.getElementById(id).querySelector(".scroll");if(sc)sc.scrollTop=0}
   var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
   var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-  var logged=true;
+  var logged=false;
+  var CAMILA={nom:"Camila",ape:"Fernández",mail:"camila.fernandez@mail.com",cel:"11 5555 0123"};
+  var MAILRE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  var recentBase=null;
   var recent=[
     {t:"Los vecinos de arriba",venue:"Sala El Andén",kind:"rush",disc:.5,list:45000,n:2,c:["#7B5CFF","#FF2D7A"],g:"Comedia dramática",date:"Sáb 22/11",stars:5},
     {t:"Cartas a Mendoza",venue:"Espacio Nido",kind:"lot",disc:.6,list:40000,n:2,c:["#FF9F1C","#FF2D7A"],g:"Drama",date:"Vie 14/11",stars:4},
@@ -1218,26 +1241,58 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
     $("#hist").innerHTML=recent.map(function(r,i){var st=r.today?'<span class="badge rush">Hoy</span>':(r.stars?'<span class="stars">'+"★".repeat(r.stars)+'</span>':'<button class="chip" type="button" data-rate="'+i+'">Calificar</button>');return '<div class="hist"><div class="pp" style="'+poster(r)+'"></div><div><b>'+esc(r.t)+'</b><small>'+esc(r.venue)+' · '+esc(r.date)+'</small><small>'+r.n+(r.n>1?" butacas":" butaca")+' · '+(r.kind==="rush"?"Rush":"Lottery")+' −'+Math.round(r.disc*100)+'%</small></div><div class="r">'+st+'<span class="sv" style="color:var(--ok);font-weight:700;font-size:12px">−'+fmt(saved(r))+'</span></div></div>'}).join("");
     document.querySelectorAll("[data-rate]").forEach(function(b){b.addEventListener("click",function(){recent[+b.dataset.rate].stars=5;render()})});
     $("#ps-n").textContent=recent.length;$("#ps-save").textContent=fmt(recent.reduce(function(a,r){return a+saved(r)},0));
-    $("#ps-count").textContent=recent.length+" compras";
+    $("#ps-count").textContent=recent.length===1?"1 compra":recent.length+" compras";
+    if(!recent.length){$("#recent").innerHTML='<p class="sub" style="margin:4px 0">Todavía no compraste entradas. Cuando lo hagas, tus obras aparecen acá.</p>';$("#hist").innerHTML='<p class="sub">Todavía no hay obras. Tu primera entrada aparece acá apenas la compres.</p>'}
   }
   window.ltAddRecent=function(r){r.date="Hoy";r.stars=0;recent.unshift(r);render()};
+  function initials(u){return ((u.nom||"?")[0]+(u.ape||"")[0]||"").toUpperCase()}
+  function setUser(u,isNew){
+    window.LT_user=u;logged=true;
+    $("#avatar").textContent=initials(u);$("#hello").textContent="Hola, "+u.nom;
+    $("#pf-av").textContent=initials(u);$("#pf-name").textContent=u.nom+" "+u.ape;$("#pf-mail").textContent=u.mail;
+    if(isNew){recentBase=recent.slice();recent.length=0}else if(recentBase&&!recent.length){recentBase.forEach(function(r){recent.push(r)})}
+    render();
+  }
+  window.ltLogout=function(silent){logged=false;window.LT_user=null;$("#avatar").textContent="?";["#u-mail","#u-pass"].forEach(function(q){$(q).value=""});if(!silent)show("v-login")};
   function openProf(){if(logged){render();show("v-prof")}else show("v-login")}
   $("#avatar").addEventListener("click",openProf);
   function setErr(inp,msg){inp.setAttribute("aria-invalid",msg?"true":"false");inp.closest(".fld").querySelector(".err").textContent=msg||""}
-  function doLogin(){logged=true;$("#avatar").textContent="CF";render();show("v-prof")}
-  $("#acct-camila").addEventListener("click",doLogin);
-  $("#u-google").addEventListener("click",doLogin);
-  $("#u-eye").addEventListener("click",function(){var p=$("#u-pass"),on=p.type==="password";p.type=on?"text":"password";this.textContent=on?"Ocultar":"Mostrar"});
+  function enter(){var go=$("#go-home");go.click()}
+  $("#u-google").addEventListener("click",function(){var b=this;b.disabled=true;b.lastChild.textContent=" Conectando con Google…";setTimeout(function(){b.disabled=false;b.lastChild.textContent=" Continuar con Google";setUser(CAMILA);enter()},800)});
+  $("#u-fill").addEventListener("click",function(){$("#u-mail").value=CAMILA.mail;$("#u-pass").value="camila2026";setErr($("#u-mail"));setErr($("#u-pass"));$("#u-err").hidden=true});
+  $("#u-forgot").addEventListener("click",function(){var m=$("#u-mail").value.trim(),e=$("#u-err");e.hidden=false;e.textContent=MAILRE.test(m)?"Te mandamos un link a "+m+" para crear una contraseña nueva.":"Escribí tu mail arriba y te mandamos un link para recuperarla."});
+  function eye(btn,inp){btn.addEventListener("click",function(){var p=$(inp),on=p.type==="password";p.type=on?"text":"password";btn.textContent=on?"Ocultar":"Mostrar"})}
+  eye($("#u-eye"),"#u-pass");eye($("#r-eye"),"#r-pass");
   ["#u-mail","#u-pass"].forEach(function(q){$(q).addEventListener("input",function(){setErr(this);$("#u-err").hidden=true})});
-  $("#u-login").addEventListener("click",function(){
+  function login(){
     var m=$("#u-mail"),p=$("#u-pass"),ok=true;
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){setErr(m,m.value.trim()?"Revisá el formato del mail":"Ingresá tu mail");ok=false}else setErr(m);
+    if(!MAILRE.test(m.value.trim())){setErr(m,m.value.trim()?"Revisá el formato del mail":"Ingresá tu mail");ok=false}else setErr(m);
     if(p.value.length<6){setErr(p,p.value?"Tiene al menos 6 caracteres":"Ingresá tu contraseña");ok=false}else setErr(p);
     if(!ok)return;
-    if(m.value.trim().toLowerCase()==="camila.fernandez@mail.com"&&p.value==="camila2026")doLogin();
-    else{var e=$("#u-err");e.hidden=false;e.textContent="El mail o la contraseña no coinciden. Probá de nuevo."}
+    var b=$("#u-login");b.disabled=true;b.textContent="Ingresando…";
+    setTimeout(function(){b.disabled=false;b.textContent="Ingresar";
+      if(m.value.trim().toLowerCase()===CAMILA.mail&&p.value==="camila2026"){setUser(CAMILA);enter()}
+      else{var e=$("#u-err");e.hidden=false;e.textContent="El mail o la contraseña no coinciden. Probá de nuevo o creá una cuenta."}
+    },600);
+  }
+  $("#u-login").addEventListener("click",login);
+  $("#u-pass").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+  $("#u-new").addEventListener("click",function(){$("#r-err").hidden=true;show("v-signup")});
+  ["#r-nom","#r-ape","#r-mail","#r-cel","#r-pass"].forEach(function(q){$(q).addEventListener("input",function(){setErr(this);$("#r-err").hidden=true})});
+  $("#r-terms").addEventListener("click",function(){this.setAttribute("aria-checked",String(this.getAttribute("aria-checked")!=="true"));$("#r-err").hidden=true});
+  $("#r-go").addEventListener("click",function(){
+    var F={nom:$("#r-nom"),ape:$("#r-ape"),mail:$("#r-mail"),cel:$("#r-cel"),pass:$("#r-pass")},ok=true;
+    if(!F.nom.value.trim()){setErr(F.nom,"Ingresá tu nombre");ok=false}else setErr(F.nom);
+    if(!F.ape.value.trim()){setErr(F.ape,"Ingresá tu apellido");ok=false}else setErr(F.ape);
+    if(!MAILRE.test(F.mail.value.trim())){setErr(F.mail,F.mail.value.trim()?"Revisá el formato del mail":"Ingresá tu mail");ok=false}else setErr(F.mail);
+    if(F.cel.value.replace(/\D/g,"").length<8){setErr(F.cel,"Ingresá un celular válido");ok=false}else setErr(F.cel);
+    if(F.pass.value.length<6){setErr(F.pass,"Usá al menos 6 caracteres");ok=false}else setErr(F.pass);
+    if(ok&&$("#r-terms").getAttribute("aria-checked")!=="true"){var e=$("#r-err");e.hidden=false;e.textContent="Aceptá los términos para crear tu cuenta.";ok=false}
+    if(!ok)return;
+    setUser({nom:F.nom.value.trim(),ape:F.ape.value.trim(),mail:F.mail.value.trim(),cel:F.cel.value.trim()},true);
+    show("v-onb");
   });
-  $("#u-out").addEventListener("click",function(){logged=false;$("#avatar").textContent="?";show("v-login")});
+  $("#u-out").addEventListener("click",function(){window.ltLogout()});
   render();
 })();
 </script>
