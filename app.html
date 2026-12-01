@@ -534,7 +534,7 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
           <div class="top"><button class="back" id="data-back" type="button" aria-label="Volver">←</button><b>Tus datos</b><span style="width:38px"></span></div>
           <div class="scroll">
             <div class="lockbar" id="lock1"><span class="lklbl">Butacas reservadas para vos</span><span class="lk">10:00</span></div>
-            <p class="sub" style="margin-bottom:12px">Las entradas salen a tu nombre. Te mandamos el QR al mail y un aviso al celular.</p>
+            <p class="sub" style="margin-bottom:12px">Las entradas salen a este nombre. Te mandamos el QR al mail y un aviso al celular.</p>
             <form id="form" novalidate>
               <div class="two">
                 <div class="fld"><label for="f-nom">Nombre</label><input id="f-nom" autocomplete="given-name" placeholder="Camila"><span class="err"></span></div>
@@ -550,11 +550,11 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
 
         <!-- 6 checkout -->
         <section class="view" id="v-pay">
-          <div class="top"><button class="back" data-back="v-data" type="button" aria-label="Volver">←</button><b>Confirmá tu compra</b><span style="width:38px"></span></div>
+          <div class="top"><button class="back" id="pay-back" type="button" aria-label="Volver">←</button><b>Confirmá tu compra</b><span style="width:38px"></span></div>
           <div class="scroll">
             <div class="lockbar" id="lock2"><span class="lklbl">Butacas reservadas para vos</span><span class="lk">10:00</span></div>
             <div class="fact" style="margin-bottom:8px"><small id="p-when"></small><b id="p-title"></b></div>
-            <div class="facts"><div class="fact"><small>Butacas</small><b id="p-seats"></b></div><div class="fact"><small>A nombre de</small><b id="p-who"></b></div></div>
+            <div class="facts"><div class="fact"><small>Butacas</small><b id="p-seats"></b></div><div class="fact"><small>A nombre de</small><b id="p-who"></b><button class="chip" id="p-edit" type="button" style="margin-top:6px;padding:4px 10px;font-size:12px">Cambiar</button></div></div>
             <div class="eyebrow">Medio de pago</div>
             <button class="pay" aria-pressed="true" type="button" style="margin-top:8px"><span class="mp">MP</span><span><b>Mercado Pago</b><br><small style="color:var(--muted)">Dinero en cuenta · guardado</small></span></button>
             <button class="pay" aria-pressed="false" type="button"><span class="mp" style="background:#7B5CFF">VISA</span><span><b>Tarjeta •••• 4021</b><br><small style="color:var(--muted)">Crédito</small></span></button>
@@ -884,7 +884,8 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
     $$("#lock1,#lock2").forEach(function(l){l.classList.toggle("lot",flow==="lot");l.querySelector(".lklbl").textContent=flow==="lot"?"Lottery · tiempo para confirmar":"Butacas reservadas para vos"});
     tick();
   }
-  function goData(){setLockbars();clearErrs();show("v-data")}
+  var skippedData=false;
+  function goData(force){var u=window.LT_user;if(u&&!force){skippedData=true;buyer={nom:u.nom,ape:u.ape,mail:u.mail,cel:u.cel||""};goPay();return}skippedData=false;if(u)autofill();setLockbars();clearErrs();show("v-data")}
   $("#data-back").addEventListener("click",function(){if(flow==="rush"){lockEnd=0;show("v-det")}else{show("v-lotw");renderWait()}});
   var F={nom:$("#f-nom"),ape:$("#f-ape"),mail:$("#f-mail"),cel:$("#f-cel")};
   function setErr(el,msg){el.setAttribute("aria-invalid",msg?"true":"false");el.parentNode.querySelector(".err").textContent=msg||""}
@@ -917,6 +918,8 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
     $("#pay-btn").textContent="Pagar "+fmt(priceOf(cur)*n)+" con Mercado Pago";
     setLockbars();show("v-pay");
   }
+  $("#pay-back").addEventListener("click",function(){if(!skippedData){show("v-data");return}if(flow==="rush"){lockEnd=0;show("v-det")}else{show("v-lotw");renderWait()}});
+  $("#p-edit").addEventListener("click",function(){goData(true)});
   $$(".pay").forEach(function(p){p.addEventListener("click",function(){$$(".pay").forEach(function(x){x.setAttribute("aria-pressed","false")});p.setAttribute("aria-pressed","true");var mp=p.querySelector(".mp").textContent==="MP";$("#pay-btn").textContent="Pagar "+fmt(priceOf(cur)*picked.length)+(mp?" con Mercado Pago":" con tarjeta")})});
   $("#pay-btn").addEventListener("click",function(){
     var b=this,t=b.textContent;b.textContent="Procesando…";b.disabled=true;
