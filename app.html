@@ -554,7 +554,18 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
           <div class="scroll">
             <div class="lockbar" id="lock2"><span class="lklbl">Butacas reservadas para vos</span><span class="lk">10:00</span></div>
             <div class="fact" style="margin-bottom:8px"><small id="p-when"></small><b id="p-title"></b></div>
-            <div class="facts"><div class="fact"><small>Butacas</small><b id="p-seats"></b></div><div class="fact"><small>A nombre de</small><b id="p-who"></b><button class="chip" id="p-edit" type="button" style="margin-top:6px;padding:4px 10px;font-size:12px">Cambiar</button></div></div>
+            <div class="facts"><div class="fact"><small>Butacas</small><b id="p-seats"></b></div><div class="fact"><small>A nombre de</small><b id="p-who"></b></div></div>
+            <div class="eyebrow" id="fw-h">¿Para quién es la entrada?</div>
+            <div class="seg" role="group" aria-label="Para quién" id="fw" style="margin-top:8px"><button type="button" id="fw-me" aria-pressed="true">Para mí</button><button type="button" id="fw-other" aria-pressed="false">Para otra persona</button></div>
+            <form id="fw-form" novalidate hidden>
+              <p class="sub" style="margin:0 0 10px">El QR le llega a esta persona. Vos pagás desde tu cuenta.</p>
+              <div class="two">
+                <div class="fld"><label for="o-nom">Nombre</label><input id="o-nom" placeholder="Martín"><span class="err"></span></div>
+                <div class="fld"><label for="o-ape">Apellido</label><input id="o-ape" placeholder="Ruiz"><span class="err"></span></div>
+              </div>
+              <div class="fld"><label for="o-mail">Mail</label><input id="o-mail" type="email" inputmode="email" placeholder="martin@mail.com"><span class="err"></span></div>
+              <div class="fld"><label for="o-cel">Celular</label><input id="o-cel" type="tel" inputmode="tel" placeholder="11 4444 7788"><span class="err"></span></div>
+            </form>
             <div class="eyebrow">Medio de pago</div>
             <button class="pay" aria-pressed="true" type="button" style="margin-top:8px"><span class="mp">MP</span><span><b>Mercado Pago</b><br><small style="color:var(--muted)">Dinero en cuenta · guardado</small></span></button>
             <button class="pay" aria-pressed="false" type="button"><span class="mp" style="background:#7B5CFF">VISA</span><span><b>Tarjeta •••• 4021</b><br><small style="color:var(--muted)">Crédito</small></span></button>
@@ -913,15 +924,29 @@ button.avatar{border:2px solid rgba(255,255,255,.25)}
     $("#p-title").textContent=cur.t;
     $("#p-when").textContent=(flow==="lot"?"Lottery · ":"Rush · ")+"Hoy "+hhmm(cur.start)+" h · "+cur.venue.split(" · ")[0];
     $("#p-seats").textContent=seatText(picked);
-    $("#p-who").textContent=buyer.nom+" "+buyer.ape;
+    me=buyer;Object.keys(O).forEach(function(k){O[k].value=""});$("#fw").hidden=$("#fw-h").hidden=!skippedData;setFor(false);
     $("#p-break").innerHTML=breakdown(cur,n);
     $("#pay-btn").textContent="Pagar "+fmt(priceOf(cur)*n)+" con Mercado Pago";
     setLockbars();show("v-pay");
   }
   $("#pay-back").addEventListener("click",function(){if(!skippedData){show("v-data");return}if(flow==="rush"){lockEnd=0;show("v-det")}else{show("v-lotw");renderWait()}});
-  $("#p-edit").addEventListener("click",function(){goData(true)});
+  var O={nom:$("#o-nom"),ape:$("#o-ape"),mail:$("#o-mail"),cel:$("#o-cel")},forOther=false,me=null;
+  function setFor(o){forOther=o;$("#fw-me").setAttribute("aria-pressed",String(!o));$("#fw-other").setAttribute("aria-pressed",String(o));$("#fw-form").hidden=!o;Object.keys(O).forEach(function(k){setErr(O[k],"")});updWho();if(o)O.nom.focus()}
+  function updWho(){var n=forOther?((O.nom.value.trim()+" "+O.ape.value.trim()).trim()||"Otra persona"):(me?me.nom+" "+me.ape:"");$("#p-who").textContent=n}
+  $("#fw-me").addEventListener("click",function(){setFor(false)});
+  $("#fw-other").addEventListener("click",function(){setFor(true)});
+  Object.keys(O).forEach(function(k){O[k].addEventListener("input",function(){if(O[k].getAttribute("aria-invalid")==="true")setErr(O[k],"");updWho()})});
+  function validateO(){
+    var ok=true,v={nom:O.nom.value.trim(),ape:O.ape.value.trim(),mail:O.mail.value.trim(),cel:O.cel.value.trim()};
+    setErr(O.nom,v.nom.length<2?"Escribí su nombre":"");if(v.nom.length<2)ok=false;
+    setErr(O.ape,v.ape.length<2?"Escribí su apellido":"");if(v.ape.length<2)ok=false;
+    var mOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.mail);setErr(O.mail,mOk?"":"Revisá el mail (ej.: nombre@mail.com)");if(!mOk)ok=false;
+    var d=v.cel.replace(/\D/g,"");setErr(O.cel,d.length<8?"Escribí un celular con código de área":"");if(d.length<8)ok=false;
+    return ok?v:null;
+  }
   $$(".pay").forEach(function(p){p.addEventListener("click",function(){$$(".pay").forEach(function(x){x.setAttribute("aria-pressed","false")});p.setAttribute("aria-pressed","true");var mp=p.querySelector(".mp").textContent==="MP";$("#pay-btn").textContent="Pagar "+fmt(priceOf(cur)*picked.length)+(mp?" con Mercado Pago":" con tarjeta")})});
   $("#pay-btn").addEventListener("click",function(){
+    if(forOther){var v=validateO();if(!v){var bad=document.querySelector('#fw-form [aria-invalid="true"]');if(bad)bad.focus();return}buyer=v}
     var b=this,t=b.textContent;b.textContent="Procesando…";b.disabled=true;
     setTimeout(function(){b.textContent=t;b.disabled=false;issueTicket()},1100);
   });
